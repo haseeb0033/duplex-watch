@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duplex Watch · Page review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#152e34;font:16px/1.45 system-ui}
+main,nav{width:min(92%,1140px);margin:auto}header{background:#123d42;color:white}nav,form,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{padding:18px 0}strong{font-size:22px;letter-spacing:-1px}small{font:13px monospace}a{color:inherit}
+h1{font-size:clamp(30px,5vw,45px);letter-spacing:-1.5px;line-height:1.12;margin:32px 0 8px}
+p{color:#526268;margin:6px 0 20px}form{background:white;padding:15px;border-radius:14px;border:1px solid #dde1db}
+button,select,input::file-selector-button{font:600 14px system-ui;padding:11px 16px;border:0;border-radius:8px;cursor:pointer;background:#14565a;color:white}
+input{max-width:100%}input::file-selector-button{background:#dbefea;color:#143c42;margin-right:12px}
+select{width:100%;background:#f1f5f3;color:#13383e}button:disabled{background:#d5ddd9;color:#45565b;cursor:default}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+article{background:white;border-radius:15px;border:1px solid #d9ded8;padding:16px}
+figure{background:#e7ebe6;border-radius:8px;margin:15px 0;text-align:center;padding:12px}
+img{height:238px;max-width:100%;object-fit:contain;box-shadow:0 3px 10px #19282c24;cursor:zoom-in}
+dialog{border:0;border-radius:12px}dialog img{height:auto;max-height:80vh;cursor:zoom-out}
+em{font:bold 13px system-ui;background:#e2edfa;color:#225282;border-radius:20px;padding:6px 12px}
+.review{background:#ffedcc;color:#813a00}.content{background:#ddf5ec;color:#125c50}
+h2{font-size:19px}article p{font-size:14px;margin:6px 0 14px}footer{padding:24px 0 52px}
+</style>
+<header><nav><strong>◩ &nbsp;Duplex Watch</strong><small>LOCAL ONLY / {{'SYNTHETIC DEMO' if sample else 'UPLOADED PDF'}}</small><a href="/">Reset demo</a></nav></header>
+<main><h1>Check every page before filing.</h1>
+<p>Click a page to enlarge it. Teal boxes highlight possible marks. Check the original PDF before excluding any page.</p>
+<form method="post" enctype="multipart/form-data"><input type="file" name="scan" required accept="application/pdf" aria-label="PDF scan"><small>24 pages max · under 16 MiB</small><button>Inspect PDF →</button></form>
+<div class="row"><h2>{{pages|length}} pages &nbsp;·&nbsp; <span id="count" aria-live="polite">0 checked</span></h2><button disabled id="export">Export decisions ↓</button></div>
+<section>{% for r,src in pages %}
+<article><div class="row"><b>Page {{r.page}}</b><em class="{{r.label|lower}}">{{r.label}}</em></div>
+<figure><img tabindex="0" alt="Enlarge page {{r.page}}" src="data:image/jpeg;base64,{{src}}"></figure>
+<b>{{r.reason}}</b><p>{{r.components}} regions · {{r.ink_pct}}% interior ink</p>
+<select aria-label="Decision for page {{r.page}}"><option value="">Choose decision</option><option>Keep</option><option>Propose exclusion</option><option>Escalate</option></select></article>
+{% endfor %}</section>
+<footer>Decisions stay in this tab until export. Resetting or uploading clears them. No PDF edits. <a href="/sample.pdf" download>Download sample</a></footer></main>
+<dialog><img alt="Enlarged review preview"><br><button>Close</button></dialog>
+<script id="records" type="application/json">{{records|tojson}}</script>
+<script src="/static/review.js"></script></html>

@@ -1,0 +1,44 @@
+{
+  "blank": {
+    "global_blank": 16,
+    "candidate": 16,
+    "review": 0,
+    "content": 0
+  },
+  "speckle": {
+    "global_blank": 16,
+    "candidate": 16,
+    "review": 0,
+    "content": 0
+  },
+  "stripe": {
+    "global_blank": 0,
+    "candidate": 0,
+    "review": 16,
+    "content": 0
+  },
+  "invoice": {
+    "global_blank": 0,
+    "candidate": 0,
+    "review": 0,
+    "content": 16
+  },
+  "pencil": {
+    "global_blank": 16,
+    "candidate": 1,
+    "review": 15,
+    "content": 0
+  },
+  "stamp": {
+    "global_blank": 16,
+    "candidate": 0,
+    "review": 16,
+    "content": 0
+  },
+  "edge": {
+    "global_blank": 16,
+    "candidate": 0,
+    "review": 16,
+    "content": 0
+  }
+}
