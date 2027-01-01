@@ -6,6 +6,10 @@
 
 [OCRmyPDF issue 12](https://github.com/ocrmypdf/OCRmyPDF/issues/12) and [NAPS2 issue 313](https://github.com/cyanfish/naps2/issues/313) describe demand for blank-page handling. This prototype keeps the final decision with a reviewer. **Never discard a page based on a candidate label.** The evaluation missed a faint mark.
 
+## Live browser demo
+
+[Open Duplex Watch](https://haseeb0033.github.io/duplex-watch/). The original OpenCV raster-analysis function runs client-side in a pinned Pyodide 0.28.3 environment; choose six procedural synthetic pages with different seeds and export review decisions. The browser demo does **not** parse PDFs; use the original local Flask version below for PDF ingestion. First load downloads Python/OpenCV; slower phones may need extra time. Browser OpenCV differs from desktop version.
+
 ## Start locally
 
 Install Python 3.12. In the repository folder, run the following on Linux or macOS. On Windows activate the environment with `.venv\Scripts\activate`.
